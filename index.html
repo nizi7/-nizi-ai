@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,27 +59,66 @@ small{color:#9bb6ca}
 <button class="secondary" onclick="logout()">Logout</button>
 </div>
 
-<script>
-// Demo interface only. This is NOT secure authentication.
-const ownerEmail="nizi13199@gmail.com";
-function loginUser(){
-const e=document.getElementById("email").value.trim().toLowerCase();
-const p=document.getElementById("password").value;
-if(!e||!p){message.textContent="Enter email and password.";return}
-if(e===ownerEmail){
-message.textContent="Owner login needs secure backend authentication.";
-return;
-}
-message.textContent="Login requires an approved account and secure backend.";
-}
-function invite(){
-document.getElementById("inviteMessage").textContent=
-"Invitations will work after secure backend setup.";
-}
-function logout(){
-document.getElementById("app").classList.add("hidden");
-document.getElementById("login").classList.remove("hidden");
-}
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBAwNHLMXXQjdjNsF1IZ5qNW64jxFozpfQ",
+  authDomain: "nizi-ai-studio.firebaseapp.com",
+  projectId: "nizi-ai-studio",
+  storageBucket: "nizi-ai-studio.firebasestorage.app",
+  messagingSenderId: "128512037082",
+  appId: "1:128512037082:web:a5cac776c974599e2955e3"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+
+const loginBox = document.getElementById("login");
+const appBox = document.getElementById("app");
+const message = document.getElementById("message");
+const ownerBox = document.getElementById("owner");
+
+const ownerEmail = "YOUR_OWNER_EMAIL".toLowerCase();
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    loginBox.classList.add("hidden");
+    appBox.classList.remove("hidden");
+
+    ownerBox.classList.toggle(
+      "hidden",
+      user.email?.toLowerCase() !== ownerEmail
+    );
+  } else {
+    appBox.classList.add("hidden");
+    loginBox.classList.remove("hidden");
+    ownerBox.classList.add("hidden");
+  }
+});
+
+window.loginUser = async function () {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    message.textContent = "Login successful!";
+  } catch (error) {
+    message.textContent = "Login failed: " + error.code;
+  }
+};
+
+window.logout = async function () {
+  await signOut(auth);
+};
 </script>
 </body>
-</html>
+</html
