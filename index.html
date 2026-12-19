@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIZI AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:white;font-family:Arial,sans-serif;padding:20px}
+h1{color:#20baff}
+.card{background:#102239;border:1px solid #245078;border-radius:16px;padding:18px;margin:15px 0}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#07111f;color:white;border:1px solid #28618c;border-radius:9px}
+textarea{height:110px}
+button{width:100%;padding:13px;margin:7px 0;background:#078fe0;color:white;border:0;border-radius:9px;font-weight:bold}
+.secondary{background:#193b59}
+.hidden{display:none}
+small{color:#9bb6ca}
+</style>
+</head>
+<body>
+<h1>🔵 NIZI AI</h1>
+<p>AI VIDEO GENERATOR</p>
+
+<div id="login" class="card">
+<h3>Login</h3>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="loginUser()">Login</button>
+<p id="message"></p>
+<small>Account access is managed by the app owner.</small>
+</div>
+
+<div id="app" class="hidden">
+<div class="card">
+<h3>Welcome to NIZI AI</h3>
+<p>30 Seconds | 360p | Free plan</p>
+</div>
+
+<div class="card">
+<h3>🎬 Text to Video</h3>
+<textarea placeholder="Describe your video..."></textarea>
+<button onclick="alert('Connect a video API to generate videos.')">Generate Video</button>
+</div>
+
+<div class="card">
+<h3>🖼️ Image to Video</h3>
+<input type="file" accept="image/*">
+<button onclick="alert('Connect a video API to animate your image.')">Generate Video</button>
+</div>
+
+<div id="owner" class="card hidden">
+<h3>👑 Owner Dashboard</h3>
+<input id="inviteEmail" type="email" placeholder="Invited user's email">
+<button onclick="invite()">Add Invite</button>
+<p id="inviteMessage"></p>
+</div>
+
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+
+<script>
+// Demo interface only. This is NOT secure authentication.
+const ownerEmail="nizi13199@gmail.com";
+function loginUser(){
+const e=document.getElementById("email").value.trim().toLowerCase();
+const p=document.getElementById("password").value;
+if(!e||!p){message.textContent="Enter email and password.";return}
+if(e===ownerEmail){
+message.textContent="Owner login needs secure backend authentication.";
+return;
+}
+message.textContent="Login requires an approved account and secure backend.";
+}
+function invite(){
+document.getElementById("inviteMessage").textContent=
+"Invitations will work after secure backend setup.";
+}
+function logout(){
+document.getElementById("app").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
